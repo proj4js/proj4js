@@ -6,12 +6,9 @@ For setting up a development environment, building and running the tests, see th
 
 ## Real-world use case
 
-Bug reports and bug fixes need a real-world use case. That means one of:
+Bug reports and bug fixes need a real-world use case: a problem that affects an application or workflow that you or your users actually depend on. Describe it in the issue or pull request: what you use proj4js for, the CRS definition and coordinates involved, and what goes wrong.
 
-- A published CRS definition (e.g. an EPSG, ESRI or IAU code, as found on [spatialreference.org](https://spatialreference.org) that gives wrong results, with coordinates inside the CRS's area of use.
-- A definition or workflow from an application you or your users actually depend on.
-
-Describe the use case in the issue or pull request. Differences from PROJ that only show up with made-up parameter combinations, or with coordinates far outside the area where a projection is meant to be used, are not considered bugs.
+A published CRS definition (e.g. an EPSG, ESRI or IAU code) that gives wrong results is not a use case on its own. Problems found only by code review, automated testing, or comparison with PROJ or other libraries are not enough either, unless someone is affected by them. We may close such issues and pull requests, even if they are correct.
 
 New features (e.g. a new projection or parameter) need a use case too: tell us who needs it and for which CRS.
 
