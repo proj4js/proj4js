@@ -849,7 +849,7 @@ describe('proj4', function () {
     var tests = [
       [-70.370, 53.354, 513165.91761279816, 5917993.370260495], // a point with only one subgrid to choose from
       [-72.54931, 46.69361, 377510.4532706324, 5173107.843165382], // a point with multiple overlapping subgrids to choose from
-      [-80, 44.92, -208368.553747228, 4996155.4666270735] // just inside lower left corner
+      [-80, 44.92, -208368.55374596553, 4996155.466634961] // on the western edge of the grid
     ];
 
     var converter;
@@ -864,6 +864,14 @@ describe('proj4', function () {
       var buffer = await loadTestFile('ca_nrc_NA83SCRS.tif');
       var tiff = await fromArrayBuffer(buffer);
       await initializeNadgrid(tiff);
+    });
+
+    it('should interpolate along the northern edge of the Montreal subgrid', function () {
+      var nad83 = '+proj=longlat +ellps=GRS80 +nadgrids=ca_nrc_NA83SCRS';
+      var actual = proj4(nad83, 'EPSG:4326', [-73.602, 45.75]);
+      // PROJ hgridshift with ca_nrc_NA83SCRS.tif (EPSG:1696).
+      assert.approximately(actual[0], -73.60200072988887, 1e-9);
+      assert.approximately(actual[1], 45.74999880455553, 1e-9);
     });
 
     tests.forEach(function (test) {
