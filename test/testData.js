@@ -311,6 +311,10 @@ var testPoints = [
     xy: [4388138.60, 3321736.46],
     ll: [11.0, 53.0]
   },
+  { code: 'PROJCS["North_Pole_Gnomonic",GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],PROJECTION["Gnomonic"],PARAMETER["False_Easting",0.0],PARAMETER["False_Northing",0.0],PARAMETER["Longitude_Of_Center",0.0],PARAMETER["Latitude_Of_Center",90.0],UNIT["Meter",1.0]]',
+    xy: [-5949422.406919388, -1594142.929365676],
+    ll: [-75, 46]
+  },
   { code: 'EPSG:102018',
     xy: [350577.5930806119, 4705857.070634324],
     ll: [-75, 46]
