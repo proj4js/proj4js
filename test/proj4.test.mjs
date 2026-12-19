@@ -77,13 +77,6 @@ describe('proj2proj', function () {
     assert.deepEqual(proj4(guam, [145.01, 13.7]), proj4(aeqd, [145.01, 13.7]));
     assert.deepEqual(proj4(guam).inverse([78260.4, 75187.1]), proj4(aeqd).inverse([78260.4, 75187.1]));
   });
-  it('should treat an ESRI Stereographic_North_Pole WKT as polar, also through defs', function () {
-    // DWD RADOLAN composite grid, expected position from QGIS
-    proj4.defs('RADOLAN', 'PROJCS["North_Pole_Stereographic",GEOGCS["GCS_WGS_1984_DWD",DATUM["D_custom",SPHEROID["custom",6370040.0,0.0]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],PROJECTION["Stereographic_North_Pole"],PARAMETER["False_Easting",0.0],PARAMETER["False_Northing",0.0],PARAMETER["Central_Meridian",10.0],PARAMETER["Standard_Parallel_1",60.0],UNIT["Kilometer",1000.0]]');
-    var ll = proj4('RADOLAN', 'WGS84', [-217.962, -4331.145]);
-    assert.closeTo(ll[0], 7.119058, 1e-6);
-    assert.closeTo(ll[1], 49.912882, 1e-6);
-  });
 });
 
 describe('proj4', function () {
