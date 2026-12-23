@@ -10,9 +10,42 @@ describe('two-point equidistant', function () {
     + 'PARAMETER["Latitude_Of_1st_Point",0],PARAMETER["Latitude_Of_2nd_Point",60],'
     + 'PARAMETER["Longitude_Of_1st_Point",0],PARAMETER["Longitude_Of_2nd_Point",60],UNIT["Meter",1]]';
 
+  // ESRI:54031 in WKT2:2015 and 2019 differs here only in the base CRS keyword.
+  const degree = 'ANGLEUNIT["Degree",0.0174532925199433]';
+  const modernWkt = 'PROJCRS["World_Two_Point_Equidistant",BASEGEOGCRS["WGS 84",'
+    + 'DATUM["World Geodetic System 1984",ELLIPSOID["WGS 84",6378137,298.257223563]],'
+    + 'PRIMEM["Greenwich",0,' + degree + ']],CONVERSION["World_Two_Point_Equidistant",METHOD["Two Point Equidistant"],'
+    + 'PARAMETER["Latitude of 1st point",0,' + degree + '],PARAMETER["Longitude of 1st point",0,' + degree + '],'
+    + 'PARAMETER["Latitude of 2nd point",60,' + degree + '],PARAMETER["Longitude of 2nd point",60,' + degree + ']],'
+    + 'CS[Cartesian,2],AXIS["Easting",east],AXIS["Northing",north],LENGTHUNIT["metre",1]]';
+  const worldJson = {
+    type: 'ProjectedCRS',
+    name: 'World_Two_Point_Equidistant',
+    base_crs: {
+      name: 'WGS 84',
+      datum: { type: 'GeodeticReferenceFrame', name: 'World Geodetic System 1984',
+        ellipsoid: { name: 'WGS 84', semi_major_axis: 6378137, inverse_flattening: 298.257223563 } },
+      coordinate_system: { subtype: 'ellipsoidal', axis: [
+        { name: 'Longitude', abbreviation: 'lon', direction: 'east', unit: 'degree' },
+        { name: 'Latitude', abbreviation: 'lat', direction: 'north', unit: 'degree' }
+      ] }
+    },
+    conversion: { name: 'World_Two_Point_Equidistant', method: { name: 'Two Point Equidistant' }, parameters: [
+      { name: 'Latitude of 1st point', value: 0, unit: 'degree' }, { name: 'Longitude of 1st point', value: 0, unit: 'degree' },
+      { name: 'Latitude of 2nd point', value: 60, unit: 'degree' }, { name: 'Longitude of 2nd point', value: 60, unit: 'degree' }
+    ] },
+    coordinate_system: { subtype: 'Cartesian', axis: [
+      { name: 'Easting', abbreviation: 'E', direction: 'east', unit: 'metre' },
+      { name: 'Northing', abbreviation: 'N', direction: 'north', unit: 'metre' }
+    ] }
+  };
+
   // Reference coordinates from PROJ 9.5.1, including both sides of the far-side cut.
   const cases = [
     ['ESRI:54031', world, [32, 18], [-630331.903760319, -1872825.281815552]],
+    ['ESRI:54031 WKT2:2015', modernWkt.replace('BASEGEOGCRS', 'BASEGEODCRS'), [32, 18], [-630331.903760319, -1872825.281815552]],
+    ['ESRI:54031 WKT2:2019', modernWkt, [32, 18], [-630331.903760319, -1872825.281815552]],
+    ['ESRI:54031 PROJJSON', worldJson, [32, 18], [-630331.903760319, -1872825.281815552]],
     ['ESRI:53031 WKT', sphereWkt, [32, 18], [-629626.575731596, -1870729.630054494]],
     ['WKT angular units', sphereWkt.replace('Degree",0.0174532925199433', 'grad",0.015707963267948967')
       .replaceAll('Point",60]', 'Point",66.66666666666667]'), [32, 18], [-629626.575731596, -1870729.630054494]],
