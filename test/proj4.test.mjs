@@ -62,6 +62,21 @@ describe('proj2proj', function () {
     assert.closeTo(xy[0], 805886.990474, 1e-6);
     assert.closeTo(xy[1], 5057500.013063, 1e-6);
   });
+  // AEA reference values from PROJ (#664), LCC and EQDC from Snyder's ellipsoidal formulas.
+  [
+    ['+proj=aea +lat_1=0 +lat_2=2', 222571.608757, 110653.326743],
+    ['+proj=aea +lat_1=0 +lat_2=30 +lat_0=10', 221668.63, -1013330.82],
+    ['+proj=lcc +lat_1=0 +lat_2=30 +lat_0=10', 221627.14, -975147.54],
+    ['+proj=lcc +lat_1=30 +lat_2=0 +lat_0=10', 221627.14, -975147.54],
+    ['+proj=eqdc +lat_1=0 +lat_2=30 +lat_0=10', 221648.01, -994290.19],
+    ['+proj=eqdc +lat_1=30 +lat_2=0 +lat_0=10', 221648.01, -994290.19]
+  ].forEach(function ([def, x, y]) {
+    it('should preserve the equatorial standard parallel in ' + def, function () {
+      var xy = proj4(def + ' +ellps=GRS80', [2, 1]);
+      assert.closeTo(xy[0], x, 0.01);
+      assert.closeTo(xy[1], y, 0.01);
+    });
+  });
   it('should wrap longitude into the 0..360 range with +lon_wrap', function () {
     var wgs84 = '+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs';
     var wrapped = '+proj=longlat +ellps=WGS84 +datum=WGS84 +lon_wrap=180 +no_defs';
