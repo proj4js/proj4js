@@ -39,14 +39,14 @@ var firstProjection = 'PROJCS["NAD83 / Massachusetts Mainland",GEOGCS["NAD83",DA
 var secondProjection = "+proj=gnom +lat_0=90 +lon_0=0 +x_0=6300000 +y_0=6300000 +ellps=WGS84 +datum=WGS84 +units=m +no_defs";
 //I'm not going to redefine those two in latter examples.
 proj4(firstProjection,secondProjection,[-122.305887, 58.9465872]);
-// [-2690575.447893817, 36622916.8071244564]
+// [-2690575.447893815, 3662916.8071245654]
 ```
 
 The library can also parse coordinates provided with an elevation and measure, again as an object of the form `{x:x,y:y,z:z,m:m}` or an array of the form `[x,y,z,m]`.
 
 ```javascript
 proj4(firstProjection,secondProjection,[-122.305887, 58.9465872,10]);
-// [-2690575.447893817, 36622916.8071244564, 10]
+// [-2690575.447893815, 3662916.8071245654, 10]
 ```
 
 If only 1 projection is given then it is assumed that it is being projected *from* WGS84 (fromProjection is WGS84).
@@ -60,9 +60,9 @@ If no coordinates are given an object with two methods is returned, its methods 
 
 ```javascript
 proj4(firstProjection,secondProjection).forward([-122.305887, 58.9465872]);
-// [-2690575.447893817, 36622916.8071244564]
+// [-2690575.447893815, 3662916.8071245654]
 proj4(secondProjection,firstProjection).inverse([-122.305887, 58.9465872]);
-// [-2690575.447893817, 36622916.8071244564]
+// [-2690575.447893815, 3662916.8071245654]
 ```
 
 And as above if only one projection is given, it's assumed to be coming from wgs84:
