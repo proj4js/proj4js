@@ -27,6 +27,7 @@ const allProjs = [
   'eqdc',
   'vandg',
   'aeqd',
+  'tpeqd',
   'ortho',
   'qsc',
   'robin',
