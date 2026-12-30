@@ -247,6 +247,15 @@ describe('proj4', function () {
       assert.closeTo(result[1], 90, 1e-12);
       assert.closeTo(result[2], -6356752.314245179, 1e-6);
     });
+    it('should convert GDA2020 GEOCCS WKT coordinates to geographic coordinates', function () {
+      var geoccs = 'GEOCCS["GDA2020",DATUM["Geocentric_Datum_of_Australia_2020",SPHEROID["GRS 1980",6378137,298.257222101]],PRIMEM["Greenwich",0],UNIT["metre",1]]';
+      var geogcs = 'GEOGCS["GDA2020",DATUM["Geocentric_Datum_of_Australia_2020",SPHEROID["GRS 1980",6378137,298.257222101]],PRIMEM["Greenwich",0],UNIT["degree",0.0174532925199433]]';
+      var result = proj4(geoccs, geogcs, [-4052051.8, 4212836.2, -2545104.1]);
+      // cs2cs -s -f '%.12f' EPSG:7842 EPSG:7844 (longitude first)
+      assert.closeTo(result[0], 133.885513554030, 1e-12);
+      assert.closeTo(result[1], -23.670107895726, 1e-12);
+      assert.closeTo(result[2], 602.595500125550, 1e-6);
+    });
     it('should convert a geographic point without height to geocentric (x,y,z)', function () {
       var epsg4978Proj = '+proj=geocent +datum=WGS84 +units=m +no_defs';
       var resultProj = proj4(epsg4978Proj).forward({
