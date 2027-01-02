@@ -3285,6 +3285,16 @@ var testPoints = [
     code: '+proj=utm +zone=31 +ellps=APL4.9 +units=m +no_defs',
     ll: [4.5, 52.0],
     xy: [602972.986873, 5762099.87792]
+  },
+  {
+    // DWD RADOLAN composite grid (ESRI Stereographic_North_Pole without scale_factor)
+    code: 'PROJCS["North_Pole_Stereographic",GEOGCS["GCS_WGS_1984_DWD",DATUM["D_custom",SPHEROID["custom",6370040.0,0.0]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],PROJECTION["Stereographic_North_Pole"],PARAMETER["False_Easting",0.0],PARAMETER["False_Northing",0.0],PARAMETER["Central_Meridian",10.0],PARAMETER["Standard_Parallel_1",60.0],UNIT["Kilometer",1000.0]]',
+    ll: [7.119058, 49.912882],
+    xy: [-217.962, -4331.145],
+    acc: {
+      xy: 4,
+      ll: 6
+    }
   }
 ];
 export default testPoints;
